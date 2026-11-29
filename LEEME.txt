@@ -1,0 +1,69 @@
+DOLORES AR - Estructura base
+============================
+
+QUE TRAE ESTE ZIP
+-----------------
+pubspec.yaml                        (ya con los 4 paquetes)
+analysis_options.yaml
+lib/dominio/lugar.dart              (el dato Lugar + enum Categoria)
+lib/dominio/catalogo.dart           (los 7 lugares de Dolores Hidalgo)
+lib/dominio/fuentes.dart            (contratos FuentePosicion / FuenteBrujula)
+lib/dominio/excepciones.dart        (errores con mensaje amable)
+lib/datos/fuentes_reales.dart       (GPS + brujula del telefono)
+lib/datos/fuentes_simuladas.dart    (MODO DEMO, sin GPS)
+lib/presentacion/                   (vacia: se llena en la Ronda 7)
+test/ayudas_geo.dart                (origen, desplazar(), lugarEn())
+
+
+QUE *NO* TRAE (a proposito, se construye ronda por ronda con TDD)
+-----------------------------------------------------------------
+lib/dominio/geo.dart                Rondas 1, 2 y 3
+lib/dominio/motor_ar.dart           Ronda 4
+lib/dominio/pasaporte.dart          Ronda 5
+lib/presentacion/ar_viewmodel.dart  Ronda 6
+lib/presentacion/*.dart (pantallas) Ronda 7
+test/geo_test.dart                  Rondas 1, 2 y 3
+test/motor_ar_test.dart             Ronda 4
+test/pasaporte_test.dart            Ronda 5
+test/ar_viewmodel_test.dart         Ronda 6
+
+
+COMANDOS PARA ARRANCAR
+----------------------
+1) Abre la carpeta dolores_ar en VS Code
+2) En la terminal:
+
+   flutter create .
+   del test\widget_test.dart
+   flutter pub get
+
+3) Permisos de Android: abre
+   android\app\src\main\AndroidManifest.xml
+   y pega estas lineas ARRIBA de <application ...>:
+
+   <uses-permission android:name="android.permission.INTERNET"/>
+   <uses-permission android:name="android.permission.CAMERA"/>
+   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+   <uses-feature android:name="android.hardware.camera" android:required="false"/>
+
+4) minSdk: abre android\app\build.gradle.kts y pon
+
+   minSdk = 24
+
+   dentro de defaultConfig { ... }
+
+5) Comprueba que el taller esta limpio:
+
+   flutter test
+
+   Debe decir "No tests ran." -> todo bien, listos para la Ronda 1.
+
+
+IMPORTANTE
+----------
+* La app se corre por primera vez hasta la Ronda 7.
+* Necesitas CELULAR REAL: la brujula y la camara no existen en el emulador.
+* VS Code te va a marcar en rojo las lineas que usan geo.dart hasta que
+  termines la Ronda 1. Es normal, no las arregles a mano.
+* El total al final son 42 pruebas en verde.
